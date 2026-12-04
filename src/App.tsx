@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Addmovie from "./components/Addmovie";
 
 export interface Movie {
   id: string;
@@ -39,6 +40,7 @@ export default function App() {
   return (
     <main className="app-container">
       <h1>🎬 Movie Watchlist</h1>
+      <Addmovie onAddMovie={handleAddMovie} />
       </main>
   )
 }
