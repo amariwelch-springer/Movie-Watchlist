@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Addmovie from "./components/Addmovie";
-import Movielist from "./components/Movielist";
+import Movielist from "./components/Movielist"
 
 export interface Movie {
   id: string;
@@ -9,10 +9,7 @@ export interface Movie {
 }
 
 export default function App() {
-  const [movies, setMovies] = useState<Movie[]>([
-    { id: "m-1", title: "Inception", watched: true },
-    { id: "m-2", title: "Dune: Part Two", watched: false },
-  ]);
+  const [movies, setMovies] = useState<Movie[]>([]);
 
   // Bonus: Watched counter
   const watchedCount = movies.filter((movie) => movie.watched).length;
@@ -39,14 +36,28 @@ export default function App() {
   };
 
   return (
-    <main className="app-container">
-      <h1>🎬 Movie Watchlist</h1>
-      <Addmovie onAddMovie={handleAddMovie} />
-      <Movielist
-        movies={movies}
-        onToggleWatched={handleToggleWatched}
-        onRemoveMovie={handleRemoveMovie}
-      />
+    <div className="min-h-screen bg-slate-100 px-4 py-10">
+      <main className="mx-auto max-w-lg rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h1 className="mb-2 text-2xl font-bold text-slate-900">
+          🎬 Movie Watchlist
+        </h1>
+
+        
+        {movies.length > 0 && (
+          <p className="mb-4 text-sm text-slate-600">
+            Watched: <strong className="text-slate-900">{watchedCount}</strong>{" "}
+            of <strong className="text-slate-900">{movies.length}</strong>
+          </p>
+        )}
+
+        <Addmovie onAddMovie={handleAddMovie} />
+
+        <Movielist
+          movies={movies}
+          onToggleWatched={handleToggleWatched}
+          onRemoveMovie={handleRemoveMovie}
+        />
       </main>
-  )
+    </div>
+  );
 }
